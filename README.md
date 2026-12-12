@@ -77,8 +77,10 @@ small. Add `math: true` to render `$…$` TeX with KaTeX.
 Library covers live in `public/library/{books,albums}/covers/<slug>.jpg` and
 reviews in `public/library/{books,albums}/<slug>.md`; both are optional.
 
-Project and Research link fields (`repo`, `demo`, `pdf`, `arxiv`, `code`) are
-skipped when empty, so it is safe to leave them blank until they exist.
+Project and Research link fields (`repo`, `demo`, `url`, `pdf`, `arxiv`, `code`)
+are skipped when empty, so it is safe to leave them blank until they exist. A
+Research item's title links to its `url` (project page) first, then `arxiv`,
+then `pdf`.
 
 ## Setup
 

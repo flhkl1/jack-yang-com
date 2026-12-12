@@ -103,12 +103,13 @@ window.Cards = (function() {
 
   function researchCard(p) {
     var meta = [formatYear(p.date), p.venue, p.status].filter(Boolean).join(' · ');
-    var href = p.arxiv || p.pdf || '';
+    // A project page, when there is one, is the best place to land.
+    var href = p.url || p.arxiv || p.pdf || '';
 
     return '<article class="post">' +
       head(meta, p.title, href, true, p.excerpt) +
       (p.authors ? '<p class="post-authors">' + escapeHtml(p.authors) + '</p>' : '') +
-      links([['PDF', p.pdf], ['arXiv', p.arxiv], ['Code', p.code]]) +
+      links([['Project page', p.url], ['PDF', p.pdf], ['arXiv', p.arxiv], ['Code', p.code]]) +
     '</article>';
   }
 

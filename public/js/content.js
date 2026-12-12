@@ -501,7 +501,7 @@ window.ITEMS = [
     status: 'In progress',
     excerpt: '',
     url: 'https://flhkl1.github.io/chessbot/',
-    pdf: '',
+    pdf: '/papers/chess-bot-2026.pdf',
     arxiv: '',
     code: '',
   },

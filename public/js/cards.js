@@ -109,7 +109,7 @@ window.Cards = (function() {
     return '<article class="post">' +
       head(meta, p.title, href, true, p.excerpt) +
       (p.authors ? '<p class="post-authors">' + escapeHtml(p.authors) + '</p>' : '') +
-      links([['Project page', p.url], ['PDF', p.pdf], ['arXiv', p.arxiv], ['Code', p.code]]) +
+      links([['Website', p.url], ['Paper', p.pdf], ['arXiv', p.arxiv], ['Code', p.code]]) +
     '</article>';
   }
 

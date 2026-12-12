@@ -88,7 +88,7 @@ window.Cards = (function() {
     // Work links its write-up first, since the demo is only a rebuild of it;
     // personal projects lead with the demo, then the repo.
     var study = caseStudyHref(p);
-    var href = p.org ? (study || p.demo || p.repo || '') : (p.demo || p.repo || study || '');
+    var href = p.org ? (study || p.demo || p.repo || '') : (p.demo || p.url || p.repo || study || '');
     var meta = [p.org, p.period].filter(Boolean).join(' · ');
 
     return '<article class="post">' +
@@ -97,7 +97,7 @@ window.Cards = (function() {
       head(meta, p.title, href, !/^\//.test(href), p.excerpt) +
       chips(p.stack) +
       (p.note ? '<p class="project-note">' + escapeHtml(p.note) + '</p>' : '') +
-      links([['Read more', study], ['Demo', p.demo], ['Repo', p.repo]].concat(p.links || [])) +
+      links([['Read more', study], ['Demo', p.demo], ['Website', p.url], ['Repo', p.repo]].concat(p.links || [])) +
     '</article>';
   }
 

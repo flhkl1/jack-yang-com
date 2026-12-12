@@ -162,6 +162,19 @@ window.ITEMS = [
   },
 
   {
+    slug: 'chess-bot',
+    type: 'Project',
+    period: '2026',
+    industry: 'Robotics',
+    title: 'Chess-bot',
+    date: '2026-12-01',
+    excerpt: 'A modified SO-101 arm that plays chess.',
+    url: 'https://flhkl1.github.io/chessbot/',
+    repo: '',
+    demo: '',
+    status: '',
+  },
+  {
     slug: 'autism-dashboard',
     type: 'Project',
     period: '2026',
@@ -500,7 +513,6 @@ window.ITEMS = [
     venue: 'UC Berkeley',
     status: 'In progress',
     excerpt: '',
-    url: 'https://flhkl1.github.io/chessbot/',
     pdf: '/papers/chess-bot-2026.pdf',
     arxiv: '',
     code: '',

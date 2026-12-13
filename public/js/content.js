@@ -527,7 +527,7 @@ window.ITEMS = [
     excerpt: '',
     pdf: '/papers/chess-bot-2026.pdf',
     arxiv: '',
-    code: '',
+    code: 'https://github.com/flhkl1/chess-bot',
   },
   {
     slug: 'cs182-paper',

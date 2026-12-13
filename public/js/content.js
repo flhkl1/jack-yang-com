@@ -511,7 +511,7 @@ window.ITEMS = [
     date: '2026-12-01',
     authors: '',
     venue: 'UC Berkeley',
-    status: 'In progress',
+    status: '',
     excerpt: '',
     pdf: '/papers/chess-bot-2026.pdf',
     arxiv: '',

@@ -24,12 +24,8 @@ app.get('/', (req, res) => res.sendFile('home.html', { root: 'public' }));
 app.get('/home', (req, res) => res.redirect('/'));
 app.get('/index.html', (req, res) => res.redirect('/'));
 app.get('/cli', (req, res) => res.redirect('/'));
-app.get('/writing', (req, res) => res.sendFile('writing.html', { root: 'public' }));
-app.get('/writing/:slug', sendPost);
 app.get('/projects', (req, res) => res.sendFile('projects.html', { root: 'public' }));
 app.get('/projects/:slug', sendPost);
-app.get('/library', (req, res) => res.sendFile('library.html', { root: 'public' }));
-app.get('/reading', (req, res) => res.redirect(301, '/library'));
 app.get('/research', (req, res) => res.sendFile('research.html', { root: 'public' }));
 
 // Deep dives and course notes are work in progress (gitignored). Uncomment
@@ -44,9 +40,18 @@ app.get('/research', (req, res) => res.sendFile('research.html', { root: 'public
 // app.get('/notes/:course', (req, res) => res.sendFile('notes-course.html', { root: 'public' }));
 // app.get('/notes/:course/:slug', (req, res) => res.sendFile('notes-note.html', { root: 'public' }));
 
+// Writing and Library are shelved: the pages and content stay in the repo but
+// are not served. To bring them back, uncomment these routes, delete the
+// SHELVED block below, and uncomment their nav links (search "Shelved").
+// app.get('/writing', (req, res) => res.sendFile('writing.html', { root: 'public' }));
+// app.get('/writing/:slug', sendPost);
+// app.get('/library', (req, res) => res.sendFile('library.html', { root: 'public' }));
+// app.get('/reading', (req, res) => res.redirect(301, '/library'));
 // Production was the old name for the writing index; keep its links working.
-app.get('/production', (req, res) => res.redirect(301, '/writing'));
-app.get('/production/:slug', (req, res) => res.redirect(301, '/writing/' + req.params.slug));
+// app.get('/production', (req, res) => res.redirect(301, '/writing'));
+// app.get('/production/:slug', (req, res) => res.redirect(301, '/writing/' + req.params.slug));
+const SHELVED = /^\/(writing|library|reading|production)(\.html)?(\/|$)/i;
+app.use((req, res, next) => (SHELVED.test(req.path) ? res.status(404).send('Not found') : next()));
 
 app.use(express.static('public'));
 

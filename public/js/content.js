@@ -175,18 +175,6 @@ window.ITEMS = [
     status: '',
   },
   {
-    slug: 'berkeley-mike',
-    type: 'Project',
-    period: '2026',
-    industry: 'Voice AI',
-    title: 'A full harness for an emotionally-aware, tool-equipped, full-duplex voice model',
-    date: '2026-12-01',
-    excerpt: 'A voice for the chess robot that talks while it plays and hears how you say things.',
-    repo: '',
-    demo: '',
-    status: 'In progress',
-  },
-  {
     slug: 'autism-dashboard',
     type: 'Project',
     period: '2026',

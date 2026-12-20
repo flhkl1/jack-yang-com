@@ -1,0 +1,36 @@
+<!-- DRAFT. Before publishing: get your PI's OK. Name no patients, sites or
+     interview content, and don't get ahead of the lab's own paper. -->
+
+  <h2>The problem</h2>
+
+  <p>The Clinical Dementia Rating is the gold-standard way to detect and stage dementia. It is a semi-structured interview with the patient and someone who knows them well, run and scored by a trained clinician. That makes it slow, expensive and different from one rater to the next. The vCDR, built by the UCSF NeuroAI Lab, is a voice agent that runs the interview itself. It has already done more than 100 real patient and study-partner interviews.</p>
+
+  <p>A voice agent for this job has an unusual set of limits. It can't give away an answer, it has to keep to a branching script, and it can't let a long silence rattle an older adult who is already being tested on their memory. [TODO: one sentence on why the architecture choice mattered to the lab.]</p>
+
+  <h2>My role</h2>
+
+  <p>[TODO: what you owned versus what the lab already had, e.g. "I owned the speech-architecture investigation: the harness, the experiment design and the latency analysis."]</p>
+
+  <h2>Approach</h2>
+
+  <p>I built a harness that runs different realtime speech-to-speech architectures through the same clinical interview and holds everything else constant: GPU, model precision, the external LLM, voice-activity detection settings, audio frame size and session script. The one thing that changes is how each architecture brings LLM knowledge into its speech stream.</p>
+
+  <ul>
+    <li><strong>KAME</strong> streams the LLM's tokens into the speech model continuously, while the user is still talking.</li>
+    <li><strong>MoshiRAG</strong> retrieves only when the model decides it needs to, driven by a trigger token.</li>
+    <li>[TODO: GPT-4o Realtime and the ASR→LLM→TTS pipeline baselines, if you want them here.]</li>
+  </ul>
+
+  <p>[TODO: a diagram of patient audio → voice model ↔ background agent → eval layer, with no internal service names.]</p>
+
+  <h2>Results</h2>
+
+  <p>[TODO: time-to-first-audio (p50/p95) per architecture, and anything on how faithfully each one kept to the script. Use relative numbers unless the lab has published them.]</p>
+
+  <h2>What the demo shows</h2>
+
+  <p>[TODO: the demo runs a synthetic patient persona through a short interview so you can hear the latency difference side by side. It uses no real interviews, scripts or scoring rubrics.]</p>
+
+  <h2>What I'd change</h2>
+
+  <p>[TODO]</p>

@@ -162,6 +162,19 @@ window.ITEMS = [
   },
 
   {
+    slug: 'micro-pi',
+    type: 'Project',
+    period: '2026',
+    industry: 'Robotics',
+    title: 'micro_pi',
+    date: '2026-12-20',
+    stack: ['Python', 'PyTorch'],
+    excerpt: "A minimal standalone PyTorch downscaling of Physical Intelligence's π₁ VLA.",
+    repo: 'https://github.com/flhkl1/micro-pi',
+    demo: '',
+    status: '',
+  },
+  {
     slug: 'chess-bot',
     type: 'Project',
     period: '2026',

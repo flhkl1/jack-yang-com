@@ -65,10 +65,6 @@ Minimalistic personal portfolio website
 | `/notes` | `public/notes.html` | Course notes. Not in the nav |
 | `/production` | — | 301 to `/writing` (old name) |
 
-Writing and Library (with `/reading` and `/production`) are **shelved**: the files
-stay, but `server.js` returns 404 for them and their nav links are commented out
-(search for "Shelved"). Undo both to bring them back.
-
 Every item lives in `public/js/content.js` as `window.ITEMS`, and its `type`
 (`Writing`, `Project`, `Research`, `Deep Dive`, `Book` or `Album`) decides which
 page it appears on. `public/js/cards.js` holds the card builders.
